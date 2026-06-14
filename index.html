@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Lexique - Grimoire du Wiktionnaire</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar" aria-label="Progression">
+        <div>
+          <p class="eyebrow">Codex Lexique</p>
+          <p class="creator-line">By Hilmi SAADA</p>
+          <h1>Le Grimoire du Wiktionnaire</h1>
+          <p id="rankLine" class="rank-line">Apprenti lexicographe</p>
+        </div>
+        <div class="stats" aria-label="Statistiques">
+          <div>
+            <span id="score">0</span>
+            <small>écus</small>
+          </div>
+          <div>
+            <span id="xp">0</span>
+            <small>XP</small>
+          </div>
+          <div>
+            <span id="streak">0</span>
+            <small>rituels</small>
+          </div>
+          <div>
+            <span id="combo">0</span>
+            <small>chaîne</small>
+          </div>
+          <div>
+            <span id="dueCount">0</span>
+            <small>ombres</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-art" aria-label="Illustration du grimoire">
+        <img src="./assets/hero-grimoire.png" alt="Grimoire fantasy ouvert dans une bibliothèque magique">
+        <div class="hero-copy">
+          <p class="eyebrow">Atelier des mots</p>
+          <h2>Chaque définition est une rune lexicale à révéler.</h2>
+          <p>Explore les mots français, leurs natures grammaticales, et progresse dans les provinces du lexique.</p>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-label="Objectif quotidien et badges">
+        <div class="daily-goal">
+          <div>
+            <strong>Rituel du jour</strong>
+            <span id="dailyGoalText">0 / 5 réponses justes</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="dailyGoalBar"></span>
+          </div>
+        </div>
+        <div class="badges" id="badges" aria-label="Artefacts débloqués"></div>
+      </section>
+
+      <section class="rpg-panel" aria-label="Progression RPG">
+        <article class="rpg-hero">
+          <div id="rpgAvatarFrame" class="rpg-avatar tier-1" aria-hidden="true">
+            <img id="rpgAvatarImage" src="./assets/avatar-healer.png" alt="">
+            <span id="rpgEvolutionBadge" class="evolution-badge">Éveil I</span>
+          </div>
+          <div class="rpg-profile">
+            <p class="eyebrow">Héros du codex</p>
+            <h2 id="rpgTitle">Apprenti lexicographe</h2>
+            <label class="select-label compact" for="rpgClass">
+              Guilde
+              <select id="rpgClass"></select>
+            </label>
+            <label class="select-label compact" for="rpgGender">
+              Personnage
+              <select id="rpgGender">
+                <option value="homme">Homme</option>
+                <option value="femme">Femme</option>
+              </select>
+            </label>
+            <p id="rpgPerk" class="perk">Choisis un style de progression.</p>
+          </div>
+          <div class="rpg-meters">
+            <div>
+              <span id="rpgLevel">Niveau 1</span>
+              <div class="progress-track" aria-hidden="true"><span id="rpgXpBar"></span></div>
+              <small id="rpgXpText">0 XP avant le prochain niveau</small>
+            </div>
+            <div>
+              <span id="classGrade">Grade de guilde</span>
+              <div class="progress-track guild" aria-hidden="true"><span id="classGradeBar"></span></div>
+              <small id="classGradeText">0 XP avant le prochain grade</small>
+            </div>
+            <div>
+              <span id="focusValue">Mana mental 100%</span>
+              <div class="progress-track focus" aria-hidden="true"><span id="focusBar"></span></div>
+              <small id="skillPoints">0 point de compétence</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="rpg-quests">
+          <div class="section-head tight">
+            <h2>Contrats de guilde</h2>
+            <span id="questRewardLine" class="pill">Récompenses automatiques</span>
+          </div>
+          <div id="questList" class="quest-list"></div>
+        </article>
+
+        <article class="rpg-zones">
+          <div class="section-head tight">
+            <h2>Carte du royaume</h2>
+            <span id="zoneSummary" class="pill">0 zone explorée</span>
+          </div>
+          <div id="zoneMap" class="zone-map"></div>
+        </article>
+      </section>
+
+      <section class="game-layout">
+        <section class="game-panel">
+          <div class="controls-row">
+            <div class="mode-row" aria-label="Mode de jeu">
+              <button class="mode active" data-mode="daily">Rituels quotidiens</button>
+              <button class="mode" data-mode="training">Exploration libre</button>
+            </div>
+            <label class="select-label" for="themeFilter">
+              Région
+              <select id="themeFilter"></select>
+            </label>
+          </div>
+          <div class="question-mode-row" aria-label="Type de question">
+            <button class="question-mode active" data-question-mode="classic">Saisie</button>
+            <button class="question-mode" data-question-mode="qcm">QCM</button>
+            <button class="question-mode" data-question-mode="vignette">Exemple</button>
+            <button class="question-mode" data-question-mode="reverse">Inversé</button>
+            <button class="question-mode" data-question-mode="trap">Piège</button>
+          </div>
+
+          <article class="question-card">
+            <div class="question-meta">
+              <span id="category">Lexique</span>
+              <span id="level">Niveau 1</span>
+            </div>
+            <p id="activePlayer" class="active-player">Aventurier solo</p>
+            <p id="definition" class="definition"></p>
+            <p id="hint" class="hint" hidden></p>
+
+            <form id="answerForm" class="answer-form">
+              <label for="answer">Inscription dans le grimoire</label>
+              <div class="answer-row">
+                <input id="answer" name="answer" autocomplete="off" placeholder="Ex. apragmatisme">
+                <button type="submit">Révéler</button>
+              </div>
+            </form>
+            <div id="optionsPanel" class="options-panel" hidden></div>
+
+            <div class="actions">
+              <button id="hintButton" type="button">Oracle</button>
+              <button id="skipButton" type="button">Fuir la brume</button>
+              <button id="saveHallButton" type="button">Graver au Panthéon</button>
+            </div>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <div id="learningFeedback" class="learning-feedback" hidden></div>
+          </article>
+        </section>
+
+        <aside class="side-panel" aria-label="Compagnie et panthéon">
+          <section class="mini-panel">
+            <h2>Compagnie locale</h2>
+            <form id="playerForm" class="inline-form">
+              <input id="playerName" autocomplete="off" placeholder="Nom de l'aventurier">
+              <button type="submit">Recruter</button>
+            </form>
+            <div id="playersList" class="players-list"></div>
+          </section>
+
+          <section class="mini-panel">
+            <h2>Panthéon des lexicographes</h2>
+            <ol id="hallOfFame" class="hall-list"></ol>
+          </section>
+
+          <section class="mini-panel">
+            <h2>Défis entre potes</h2>
+            <div class="social-tools">
+              <button id="generateChallengeButton" type="button">Créer un défi 10 runes</button>
+              <textarea id="challengeCode" rows="4" placeholder="Code de défi à partager ou coller ici"></textarea>
+              <button id="startChallengeButton" type="button">Lancer le défi</button>
+              <button id="exportHallButton" type="button">Exporter le Panthéon</button>
+              <label class="import-label">
+                Importer un Panthéon
+                <input id="importHallInput" type="file" accept="application/json">
+              </label>
+            </div>
+            <p id="socialFeedback" class="social-feedback"></p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="glossary-panel">
+        <div class="section-head">
+          <div>
+            <h2>Codex du Wiktionnaire</h2>
+            <p>Consulte les mots extraits du Wiktionnaire, filtre par nature, et révise les définitions.</p>
+          </div>
+          <span id="glossaryCount" class="pill">0 termes</span>
+        </div>
+        <div class="glossary-tools">
+          <input id="glossarySearch" autocomplete="off" placeholder="Chercher dans le codex : terme, définition, indice...">
+          <select id="glossaryCategory"></select>
+        </div>
+        <div id="glossaryList" class="glossary-list"></div>
+      </section>
+
+      <section class="learning">
+        <div>
+          <h2>Rituel de mémoire</h2>
+          <p>Chaque bonne réponse éloigne le terme des ombres. Une erreur le ramène dans le rituel de demain.</p>
+        </div>
+        <ol class="schedule">
+          <li><span>Aujourd'hui</span><strong>Découverte</strong></li>
+          <li><span>+1 jour</span><strong>Ancrage</strong></li>
+          <li><span>+3 jours</span><strong>Consolidation</strong></li>
+          <li><span>+7 jours</span><strong>Mémorisation</strong></li>
+          <li><span>+14 jours</span><strong>Maîtrise</strong></li>
+          <li><span>+30 jours</span><strong>Expertise</strong></li>
+        </ol>
+      </section>
+
+      <footer class="app-footer">
+        <p>
+          © 2026 SAADA Hilmi. Base lexicale extraite du
+          <a href="https://dumps.wikimedia.org/frwiktionary/latest/" target="_blank" rel="noopener noreferrer">dump officiel du Wiktionnaire français</a>,
+          contenu sous licence
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA</a>
+          par les contributeurs du Wiktionnaire.
+          <a href="https://www.linkedin.com/in/hilmi-sa%C3%A2da-73b924227/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </p>
+      </footer>
+    </main>
+
+    <script src="./wiktionary-db.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
